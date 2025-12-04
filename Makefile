@@ -8,7 +8,7 @@ CXXFLAGS = -std=c++17 -Wall -Wextra -I.
 # Fichiers sources
 SRC = main.cpp \
       game/C_game.cpp \
-      game/play/C_startgame.cpp \
+      game/play/C_playgame.cpp \
       game/setting/C_setting.cpp
 
 # Fichiers objets

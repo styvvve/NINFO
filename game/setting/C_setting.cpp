@@ -1,36 +1,26 @@
 #include "C_setting.h"
-#include <iostream>
 
-C_Settings::C_Settings(sf::Vector2f position, sf::Vector2f size, const std::string& text)
+C_Settings::C_Settings()
 {
-    m_shape.setPosition(position);
-    m_shape.setSize(size);
-    m_shape.setFillColor(sf::Color(220, 120, 60));
+    font.loadFromFile("assets/font.ttf");
 
-    if (!m_font.loadFromFile("assets/font.ttf"))
-        std::cout << "Erreur police\n";
-
-    m_text.setFont(m_font);
-    m_text.setString(text);
-    m_text.setCharacterSize(24);
-    m_text.setFillColor(sf::Color::White);
-    m_text.setPosition(position.x + 20, position.y + 10);
+    title.setFont(font);
+    title.setString("SETTINGS - Press ESC to return");
+    title.setCharacterSize(28);
+    title.setPosition(100, 100);
+    title.setFillColor(sf::Color::White);
 }
 
-bool C_Settings::isClicked(const sf::RenderWindow& window, const sf::Event& event) const
+void C_Settings::processEvents(sf::RenderWindow& window, const sf::Event& event)
 {
-    if (event.type == sf::Event::MouseButtonPressed)
-    {
-        sf::Vector2i mousePos = sf::Mouse::getPosition(window);
-
-        if (m_shape.getGlobalBounds().contains(mousePos.x, mousePos.y))
-            return true;
-    }
-    return false;
+    // ESC géré dans C_Game
 }
 
-void C_Settings::draw(sf::RenderTarget& target, sf::RenderStates states) const
+void C_Settings::update()
 {
-    target.draw(m_shape, states);
-    target.draw(m_text, states);
+}
+
+void C_Settings::draw(sf::RenderWindow& window)
+{
+    window.draw(title);
 }
