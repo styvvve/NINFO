@@ -1,11 +1,8 @@
-/* - Fichier principal du jeu Snake. -
-Commande de compilation :
-g++ main.c
-*/
+#include "game/C_game.h"
 
-int main(int argc, char *argv[])
+int main()
 {
-	// TODO
-
-	return 0;
+    C_Game game;
+    game.run();
+    return 0;
 }
