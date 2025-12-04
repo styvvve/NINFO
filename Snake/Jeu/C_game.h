@@ -2,6 +2,7 @@
 #define C_GAME_H
 
 #include <SFML/Graphics.hpp>
+#include <SFML/Audio.hpp>
 #include "play/C_startgame.h"
 #include "setting/C_setting.h"
 
@@ -12,7 +13,7 @@ public:
     void run();
 
 private:
-    void processEvents();
+    void processEvents(sf::Music *);
     void update();
     void render();
 

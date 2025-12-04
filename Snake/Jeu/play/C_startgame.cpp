@@ -7,8 +7,8 @@ C_StartGame::C_StartGame(sf::Vector2f position, sf::Vector2f size, const std::st
     m_shape.setSize(size);
     m_shape.setFillColor(sf::Color(80, 80, 220));
 
-    if (!m_font.loadFromFile("assets/font.ttf"))
-        std::cout << "Erreur police\n";
+    // if (!m_font.loadFromFile("assets/font.ttf"))
+    //     std::cout << "Erreur police\n";
 
     m_text.setFont(m_font);
     m_text.setString(text);
