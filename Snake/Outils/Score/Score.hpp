@@ -6,9 +6,6 @@
 #include <cassert>
 #include <string>
 
-static const int MIN_SCORE = 0;
-static const int MAX_SCORE = 999999999;
-
 /* UI entièrement personnalisable */
 typedef struct 
 {

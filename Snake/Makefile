@@ -10,7 +10,8 @@ SRC = main.cpp \
       Jeu/C_game.cpp \
       Jeu/play/C_playgame.cpp \
       Jeu/setting/C_setting.cpp \
-	  Outils/Score/Score.cpp
+	  Outils/Score/Score.cpp \
+	  Outils/Timer/Timer.cpp
 
 # Fichiers objets
 OBJ = $(SRC:.cpp=.o)

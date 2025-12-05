@@ -2,6 +2,9 @@
 
 #include <cassert>
 
+static const int MIN_SCORE = 0;
+static const int MAX_SCORE = 999999999;
+
 ScoreUI s_scoreUI;
 static int s_score;
 
@@ -55,7 +58,7 @@ void initScoreUI()
 	}
 
 	/* Score */
-	s_score = 48526542;
+	s_score = 0;
 
 	updateScoreUI();
 }
