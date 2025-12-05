@@ -9,7 +9,8 @@ CXXFLAGS = -std=c++17 -Wall -Wextra -I.
 SRC = main.cpp \
       Jeu/C_game.cpp \
       Jeu/play/C_playgame.cpp \
-      Jeu/setting/C_setting.cpp
+      Jeu/setting/C_setting.cpp \
+	  Outils/Score/Score.cpp
 
 # Fichiers objets
 OBJ = $(SRC:.cpp=.o)

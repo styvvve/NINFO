@@ -137,7 +137,7 @@ void C_Game::update()
 {
     if (state_play)
         playGame.update();
-    if (state_settings)
+    else if (state_settings)
         settings.update();
 }
 

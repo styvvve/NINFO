@@ -2,6 +2,9 @@
 
 #include <cassert>
 
+ScoreUI s_scoreUI;
+static int s_score;
+
 void addScore(int points)
 {
 	assert(points > 0);
@@ -30,7 +33,7 @@ static std::string asReadableString(int value)
 	return out;
 }
 
-void updateScoreUI()
+static void updateScoreUI()
 {
 	std::string display = std::string(s_scoreUI.config.displayText + "    " + asReadableString(s_score));
 
@@ -52,7 +55,7 @@ void initScoreUI()
 	}
 
 	/* Score */
-	s_score = 0;
+	s_score = 48526542;
 
 	updateScoreUI();
 }

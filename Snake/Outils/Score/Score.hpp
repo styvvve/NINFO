@@ -23,9 +23,6 @@ typedef struct
 	sf::Text UIText;
 } ScoreUI;
 
-static ScoreUI s_scoreUI;
-static int s_score;
-
 void initScoreUI();
 void addScore(int points);
 
