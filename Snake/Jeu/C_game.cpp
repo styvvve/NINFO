@@ -68,6 +68,10 @@ void C_Game::run()
     menuMusic.setVolume(35.f); // 35 %
     menuMusic.play();
 
+    if (!gameMusic.openFromFile("Ressources/Audio/Musiques/milky-ways.ogg"))
+    {
+        exit(-1);
+    }
     gameMusic.setLoop(true);
     gameMusic.setVolume(35.f); // 35 %
 
@@ -103,6 +107,8 @@ void C_Game::processEvents(sf::Music *menuMusic)
                 state_menu = false;
                 state_play = true;
                 menuMusic->stop();
+                gameMusic.play();
+
             }
 
             if (isClicked(event, btn_settings.getGlobalBounds()))
@@ -142,6 +148,7 @@ void C_Game::update()
         if(playGame.update())
             {
                 menuMusic.play();
+                gameMusic.stop();
                 state_play = false;
                 state_menu = true;
             }

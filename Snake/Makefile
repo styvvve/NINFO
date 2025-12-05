@@ -11,6 +11,7 @@ SRC = main.cpp \
       Jeu/play/C_playgame.cpp \
       Jeu/setting/C_setting.cpp \
 	  Outils/Score/Score.cpp \
+	  Outils/Random/Random.cpp \
 	  Outils/Timer/Timer.cpp
 
 # Fichiers objets
