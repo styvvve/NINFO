@@ -4,8 +4,26 @@
 C_Game::C_Game()
     : window(sf::VideoMode(800, 600), "Snake - Menu")
 {
-    backgroundTexture.loadFromFile("assets/background.png");
+    if (!backgroundTexture.loadFromFile("data/background.jpg"))
+    {
+        std::cout << "Erreur : impossible de charger l'image\n";
+       
+    }
     background.setTexture(backgroundTexture);
+    
+
+    // Taille de la fenêtre
+sf::Vector2u winSize = window.getSize();
+
+// Taille de l'image (texture)
+sf::Vector2u texSize = backgroundTexture.getSize();
+
+// Adapter l'image à la fenêtre
+background.setScale(
+    float(winSize.x) / texSize.x,
+    float(winSize.y) / texSize.y
+);
+
 
     font.loadFromFile("assets/font.ttf");
 
@@ -28,6 +46,8 @@ C_Game::C_Game()
     text_settings.setString("Settings");
     text_settings.setCharacterSize(24);
     text_settings.setPosition(340, 360);
+
+     
 }
 
 bool C_Game::isClicked(const sf::Event& event, const sf::FloatRect& bounds) const
