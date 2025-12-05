@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Visionneuse GLB</title>
+  <style>body{margin:0;height:100vh;overflow:hidden}#loading{position:absolute;left:10px;top:10px;color:#fff;font-family:sans-serif;z-index:1}</style>
+</head>
+<body>
+  <div id="loading">Chargement...</div>
+  <noscript>
+    <div style="position:fixed;left:10px;top:10px;background:#b00;color:#fff;padding:8px;font-family:sans-serif;z-index:1000">JavaScript désactivé — activez JS pour voir le modèle.</div>
+  </noscript>
+  <script>
+    // Aide rapide si l'utilisateur ouvre le fichier en file:// (module ES ne fonctionne pas correctement)
+    if (location.protocol === 'file:') {
+      const el = document.getElementById('loading');
+      if (el) {
+        el.style.background = 'rgba(0,0,0,0.7)';
+        el.style.padding = '6px';
+        el.textContent = 'Ouvert en file:// — lancez un serveur local (voir README)';
+      }
+    }
+    // Détecte absence de WebGL
+    try {
+      const canvas = document.createElement('canvas');
+      const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+      if (!gl) {
+        const el = document.getElementById('loading');
+        if (el) el.textContent = 'WebGL non détecté dans ce navigateur.';
+      }
+    } catch (e) {
+      // ignore
+    }
+  </script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
