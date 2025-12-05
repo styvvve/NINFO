@@ -4,4 +4,6 @@
 int randomNumber(int min, int max);
 int randomNumber(int max);
 
+void initRandom();
+
 #endif

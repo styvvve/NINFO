@@ -17,6 +17,8 @@ static std::random_device rd;
 extern ScoreUI s_scoreUI;
 extern ScoreUI s_timerUI;
 
+static int scoreMult = 1;
+
 int C_PlayGame::genNumber(int min, int max)
 {
     std::uniform_int_distribution<> distrib(min, max);
@@ -143,29 +145,35 @@ bool C_PlayGame::update()
     {
         int r = randomNumber(2);
         if (r == 0)
+        {
             if (!deathSound.openFromFile("Ressources/Audio/Sons/metal.ogg"))
             {
                 return -1;
             }
-            else if (r == 1)
-                if (!deathSound.openFromFile("Ressources/Audio/Sons/oof.ogg"))
-                {
-                    return -1;
-                }
-                else if (r == 2)
-                    if (!deathSound.openFromFile("Ressources/Audio/Sons/mario.ogg"))
-                    {
-                        return -1;
-                    }
+        }
+        else if (r == 1)
+        {
+            if (!deathSound.openFromFile("Ressources/Audio/Sons/oof.ogg"))
+            {
+                return -1;
+            }
+        }
+        else if (r == 2)
+        {
+            if (!deathSound.openFromFile("Ressources/Audio/Sons/mario.ogg"))
+            {
+                return -1;
+            }
+        }
         deathSound.setLoop(false);
         deathSound.setVolume(100.f);
         deathSound.play();
 
         sf::CircleShape get = snake[0];
 
-            snake.clear();
-            snake.push_back(get);
-            this->snake[0].setPosition(this->tailleCase / 2 + this->tailleCase * 9, this->tailleCase / 2 + this->tailleCase * 5);
+        snake.clear();
+        snake.push_back(get);
+        this->snake[0].setPosition(this->tailleCase / 2 + this->tailleCase * 9, this->tailleCase / 2 + this->tailleCase * 5);
 
         direction.x = 0.f;
         direction.y = 0.f;
@@ -197,20 +205,26 @@ bool C_PlayGame::update()
         {
             int r = randomNumber(2);
             if (r == 0)
+            {
                 if (!deathSound.openFromFile("Ressources/Audio/Sons/metal.ogg"))
                 {
                     return -1;
                 }
-                else if (r == 1)
-                    if (!deathSound.openFromFile("Ressources/Audio/Sons/oof.ogg"))
-                    {
-                        return -1;
-                    }
-                    else if (r == 2)
-                        if (!deathSound.openFromFile("Ressources/Audio/Sons/mario.ogg"))
-                        {
-                            return -1;
-                        }
+            }
+            else if (r == 1)
+            {
+                if (!deathSound.openFromFile("Ressources/Audio/Sons/oof.ogg"))
+                {
+                    return -1;
+                }
+            }
+            else if (r == 2)
+            {
+                if (!deathSound.openFromFile("Ressources/Audio/Sons/mario.ogg"))
+                {
+                    return -1;
+                }
+            }
             deathSound.setLoop(false);
             deathSound.setVolume(100.f);
             deathSound.play();
@@ -228,14 +242,12 @@ bool C_PlayGame::update()
 void C_PlayGame::draw(sf::RenderWindow &window)
 {
     window.draw(background);
-   
 
     sf::Text scoreUI = s_scoreUI.UIText;
     window.draw(scoreUI);
     sf::Text timerUI = s_timerUI.UIText;
     window.draw(timerUI);
 
-    
     for (int i = 0; i < snake.size(); i++)
         window.draw(snake[i]);
     window.draw(fruit);
