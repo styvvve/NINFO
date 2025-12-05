@@ -7,15 +7,15 @@ CXXFLAGS = -std=c++17 -Wall -Wextra -I.
 
 # Fichiers sources
 SRC = main.cpp \
-      Jeu/C_game.cpp \
-      Jeu/play/C_startgame.cpp \
-      Jeu/setting/C_setting.cpp
+      game/C_game.cpp \
+      game/play/C_playgame.cpp \
+      game/setting/C_setting.cpp
 
 # Fichiers objets
 OBJ = $(SRC:.cpp=.o)
 
 # Librairies SFML
-LDFLAGS = -lsfml-graphics -lsfml-window -lsfml-system -lsfml-audio
+LDFLAGS = -lsfml-graphics -lsfml-window -lsfml-system
 
 # Règle principale
 all: $(TARGET)

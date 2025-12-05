@@ -1,4 +1,4 @@
-#include "Jeu/C_game.h"
+#include "game/C_game.h"
 
 int main()
 {

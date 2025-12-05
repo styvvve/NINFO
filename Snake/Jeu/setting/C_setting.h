@@ -2,21 +2,19 @@
 #define C_SETTINGS_H
 
 #include <SFML/Graphics.hpp>
-#include <string>
 
-class C_Settings : public sf::Drawable
+class C_Settings
 {
 public:
-    C_Settings(sf::Vector2f position, sf::Vector2f size, const std::string& text);
+    C_Settings();
 
-    bool isClicked(const sf::RenderWindow& window, const sf::Event& event) const;
+    void processEvents(sf::RenderWindow& window, const sf::Event& event);
+    void update();
+    void draw(sf::RenderWindow& window);
 
 private:
-    virtual void draw(sf::RenderTarget& target, sf::RenderStates states) const;
-
-    sf::RectangleShape m_shape;
-    sf::Font m_font;
-    sf::Text m_text;
+    sf::Font font;
+    sf::Text title;
 };
 
 #endif
