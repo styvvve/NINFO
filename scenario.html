@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Intro NIRD</title>
+  <style>
+    html,body{margin:0;height:100%;font-family:system-ui,Arial;background:#000;color:#fff;overflow:hidden}
+    #scene{position:relative;width:100%;height:100%;background:center/cover no-repeat;transition:opacity 1.2s ease}
+    #scene.hide{opacity:0}
+    #txtBox{position:absolute;bottom:20%;left:50%;transform:translateX(-50%);max-width:600px;width:80%;padding:1.5rem;background:rgba(0,0,0,.8);border-radius:8px;font-size:1.15rem;line-height:1.5;transition:opacity 0.8s ease}
+    #txtBox.hidden{opacity:0}
+    #txtBox span{opacity:0;animation:fadeIn .05s forwards}
+    #colonel{position:absolute;right:5%;bottom:10%;width:300px;height:400px;background:url('colonel.png') center/contain no-repeat;opacity:0;transform:translateX(100px);transition:opacity 0.8s ease, transform 0.8s ease}
+    #colonel.visible{opacity:1;transform:translateX(0)}
+    @keyframes fadeIn{to{opacity:1}}
+    .fade-out{opacity:0 !important;transition:opacity 1s ease !important;}
+  </style>
+</head>
+<body>
+  <div id="scene"></div>
+  <div id="colonel"></div>
+  <div id="txtBox" hidden></div>
+
+<script>
+/* ---------- utilitaires ---------- */
+const $ = id => document.getElementById(id);
+const delay = ms => new Promise(r => setTimeout(r, ms));
+
+/* ---------- fonctions métiers ---------- */
+function fadeBg(img) {
+  const scene = $('scene');
+  scene.classList.add('hide');
+  return delay(1200).then(() => {
+    scene.style.backgroundImage = `url(${img})`;
+    scene.classList.remove('hide');
+  });
+}
+
+async function typeWriter(text, speed = 30) {
+  const box = $('txtBox');
+  box.innerHTML = '';
+  box.hidden = false;
+  box.classList.remove('hidden');
+  
+  for (let i = 0; i < text.length; i++) {
+    const span = document.createElement('span');
+    span.textContent = text[i] === '\n' ? '' : text[i];
+    box.appendChild(span);
+    span.style.animationDelay = `${i * (speed / 1000)}s`;
+    await delay(speed);
+  }
+}
+
+function hideBox() {
+  const box = $('txtBox');
+  box.classList.add('hidden');
+  return delay(800).then(() => {
+    box.hidden = true;
+  });
+}
+
+function showColonel() {
+  $('colonel').classList.add('visible');
+}
+
+function hideColonel() {
+  $('colonel').classList.remove('visible');
+}
+
+async function fadeOutAll() {
+  const scene = $('scene');
+  const colonel = $('colonel');
+  const txtBox = $('txtBox');
+  
+  scene.classList.add('fade-out');
+  colonel.classList.add('fade-out');
+  txtBox.classList.add('fade-out');
+  
+  await delay(1000);
+  
+  // Masquer les éléments
+  colonel.style.display = 'none';
+  txtBox.style.display = 'none';
+  
+  // Charger tree.js
+  const script = document.createElement('script');
+  script.src = 'tree.js';
+  document.body.appendChild(script);
+}
+
+/* ---------- scénario ---------- */
+async function scenario() {
+  await fadeBg('microsoft.jpg');
+  await typeWriter(
+    `Pau, 2035. 
+Les grandes compagnies de la tech (GCT) contrôlent désormais non seulement le secteur privé, mais aussi le public… et pire encore : les universités. Écrasées par le coût des licences logicielles et par l’obsolescence forcée de leur matériel, celles-ci n’ont d’autre choix que de se soumettre aux géants de la technologie.`
+  );
+  await delay(5000);
+  await hideBox();
+  
+  await fadeBg('NIRD.jpg');
+  await typeWriter(
+    `Cependant, un espoir demeure. Un groupe de résistants, le NIRD, lutte pour rendre aux universités ce qu’elles devraient être : des lieux d’apprentissage libres, inclusifs et durables.`
+  );
+  await delay(4000);
+  await hideBox();
+  
+  // Troisième scène
+  await fadeBg('NIRD2.jpg');
+  await delay(800);
+  
+  // Le colonel apparaît
+  showColonel();
+  await delay(1000);
+  
+  // Premier message
+  await typeWriter("Agent P, vous avez un nouvel objectif : pénétrer l'UPPA de Pau et la libérer de l'oppresseur.");
+  await delay(3000);
+  
+  // Colonel disparaît
+  hideColonel();
+  await delay(800);
+  
+  // Question
+  await typeWriter("Plus précisément ?");
+  await delay(2000);
+  await hideBox();
+  
+  // Colonel réapparaît
+  showColonel();
+  await delay(800);
+  
+  // Explication
+  await typeWriter("Accédez à l'ordinateur principal et désinstallez les logiciels des GCT à licence payante — Windows, Adobe Photoshop et Microsoft Office — puis remplacez-les par leurs alternatives open-source : Linux, GIMP et LibreOffice.");
+  await delay(5000);
+  
+  // Colonel disparaît
+  hideColonel();
+  await delay(800);
+  
+  // Question
+  await typeWriter("C'est tout ?");
+  await delay(2000);
+  await hideBox();
+  
+  // Colonel réapparaît
+  showColonel();
+  await delay(800);
+  
+  // Suite de l'explication
+  await typeWriter("Non. Vous devrez aussi accéder à la salle où se trouve le parc informatique jugé obsolète. Insérez-y cette clé USB : elle nettoiera les machines et les convertira en un serveur interne, libérant ainsi l'UPPA de la nécessité d'utiliser les serveurs des GCT et de leur contrôle des données.");
+  await delay(6000);
+  
+  // Colonel disparaît
+  hideColonel();
+  await delay(800);
+  
+  // Dernière remarque
+  await typeWriter("Je vois… il risque d'y avoir de la résistance.");
+  await delay(3000);
+  await hideBox();
+  
+  // Colonel réapparaît pour la dernière fois
+  showColonel();
+  await delay(800);
+  
+  // Dernier message
+  await typeWriter("En effet. Le bâtiment est gardé par des robots armés de lasers incapacitants. Prenez cette arme à impulsion pour les désactiver et accomplissez votre mission. Bonne chance, Agent P.");
+  await delay(5000);
+  
+  // Fondu final et transition vers tree.js
+  await fadeOutAll();
+}
+
+/* ---------- lancement ---------- */
+window.addEventListener('DOMContentLoaded', scenario);
+</script>
+</body>
+</html>
