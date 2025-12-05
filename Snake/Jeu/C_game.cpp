@@ -115,7 +115,7 @@ void C_Game::processEvents(sf::Music *menuMusic)
 
             if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Escape)
             {
-                state_settings = false;
+                state_play = false;
                 state_menu = true;
             }
         }
