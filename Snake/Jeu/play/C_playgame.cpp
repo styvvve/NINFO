@@ -169,6 +169,8 @@ bool C_PlayGame::update()
         deathSound.setVolume(100.f);
         deathSound.play();
 
+        scoreMult = 1;
+
         sf::CircleShape get = snake[0];
 
         snake.clear();
@@ -190,7 +192,8 @@ bool C_PlayGame::update()
 
     if (dist < rayon * 2)
     {
-        addScore(20);
+        addScore(20 * scoreMult);
+        
         fruit.setPosition(this->tailleCase/2 + (this->randPosX *tailleCase) , this->tailleCase/2 + (this->randPosY *tailleCase));
         snake.push_back(sf::CircleShape(rayon));
 
@@ -228,6 +231,9 @@ bool C_PlayGame::update()
             deathSound.setLoop(false);
             deathSound.setVolume(100.f);
             deathSound.play();
+
+            scoreMult = 1;
+
             sf::CircleShape get = snake[0];
 
             snake.clear();
