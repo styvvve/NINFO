@@ -41,6 +41,9 @@ private:
     // --- écrans ---
     C_PlayGame playGame;
     C_Settings settings;
+
+    sf::Music menuMusic;
+    sf::Music gameMusic;
 };
 
 #endif

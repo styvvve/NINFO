@@ -42,7 +42,7 @@ static void updateScoreUI()
 
 	/* Champ TXT de l'UI */
 	s_scoreUI.UIText = sf::Text(display, s_scoreUI.config.font, 36);
-	s_scoreUI.UIText.setFillColor(sf::Color::White);
+	s_scoreUI.UIText.setFillColor(sf::Color::Black);
 	s_scoreUI.UIText.setPosition(s_scoreUI.config.posX, s_scoreUI.config.posY);
 }
 

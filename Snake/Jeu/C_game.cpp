@@ -4,7 +4,7 @@
 #include <SFML/Audio.hpp>
 
 C_Game::C_Game()
-    : window(sf::VideoMode(800, 600), "Snake - Menu")
+    : window(sf::VideoMode(800, 600), "Snake - Menu"), playGame(window)
 {
     if (!backgroundTexture.loadFromFile("Ressources/Images/background.jpg"))
     {
@@ -59,7 +59,7 @@ bool C_Game::isClicked(const sf::Event &event, const sf::FloatRect &bounds) cons
 void C_Game::run()
 {
     // musique du menu principal
-    sf::Music menuMusic;
+    
     if (!menuMusic.openFromFile("Ressources/Audio/Musiques/wii-party.ogg"))
     {
         exit(-1);
@@ -67,6 +67,9 @@ void C_Game::run()
     menuMusic.setLoop(true);
     menuMusic.setVolume(35.f); // 35 %
     menuMusic.play();
+
+    gameMusic.setLoop(true);
+    gameMusic.setVolume(35.f); // 35 %
 
     // boucle principale
     while (window.isOpen())
@@ -136,7 +139,12 @@ void C_Game::processEvents(sf::Music *menuMusic)
 void C_Game::update()
 {
     if (state_play)
-        playGame.update();
+        if(playGame.update())
+            {
+                menuMusic.play();
+                state_play = false;
+                state_menu = true;
+            }
     else if (state_settings)
         settings.update();
 }

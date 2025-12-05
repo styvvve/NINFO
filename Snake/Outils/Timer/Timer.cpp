@@ -38,7 +38,7 @@ static void updateTimerUI()
 
 	/* Champ TXT de l'UI */
 	s_timerUI.UIText = sf::Text(display, s_timerUI.config.font, 36);
-	s_timerUI.UIText.setFillColor(sf::Color::White);
+	s_timerUI.UIText.setFillColor(sf::Color::Black);
 	s_timerUI.UIText.setPosition(s_timerUI.config.posX, s_timerUI.config.posY);
 }
 
