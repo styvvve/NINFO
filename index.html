@@ -52,10 +52,11 @@
     import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 
 
+
 function loadAndVoxelizeMesh() {
 
     const loader = new GLTFLoader();
-    loader.load("./world/model.glb", (gltf) => {
+    loader.load("./world/uni.glb", (gltf) => {
 
         const root = gltf.scene;
         scene.add(root);
@@ -89,9 +90,9 @@ function loadAndVoxelizeMesh() {
         // Définir automatiquement une grille voxel couvrant le modèle
         // Increase resolution for better detection of thin walls.
         // WARNING: higher resolution increases CPU/memory and number of physics bodies.
-        const nx = 200;
-        const ny = 60;
-        const nz = 200;
+        const nx = 60;
+        const ny = 40;
+        const nz = 60;
 
         const sx = size.x / nx;
         const sy = size.y / ny;
@@ -182,9 +183,14 @@ function loadAndVoxelizeMesh() {
             const mesh = new THREE.Mesh(geom, material);
             // Make wall voxel meshes invisible but keep them in the scene for updates and collisions
             
+
+            //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!//
             mesh.visible = true;
             mesh.castShadow = true;
             mesh.receiveShadow = true;
+            //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!//
+
+
 
             // b.position is a CANNON.Vec3; set mesh position from it
             mesh.position.set(b.position.x, b.position.y, b.position.z);
@@ -197,6 +203,8 @@ function loadAndVoxelizeMesh() {
         console.log("Voxelisation terminée :", voxels.boxes.length, "blocs générés");
     });
 }
+
+
 
 
 
@@ -270,7 +278,6 @@ function loadAndVoxelizeMesh() {
         spotlight.position.set(10, 30, 20)
         spotlight.target.position.set(0, 0, 0)
 
-        scene.add(spotlight.target)
         spotlight.castShadow = true
 
         // Expand shadow camera range (was near=20, far=50 which can miss scene)
@@ -407,7 +414,7 @@ function loadAndVoxelizeMesh() {
         // The shooting balls
         const shootVelocity = 15
         const ballShape = new CANNON.Sphere(0.2)
-        const ballGeometry = new THREE.SphereGeometry(ballShape.radius, 32, 32)
+        const ballGeometry = new THREE.SphereGeometry(ballShape.radius, 16, 16)
 
         // Returns a vector pointing the the diretion the camera is at
         function getShootDirection() {
@@ -443,7 +450,7 @@ function loadAndVoxelizeMesh() {
 
           // Move the ball outside the player sphere
           const x = sphereBody.position.x + shootDirection.x * (sphereShape.radius * 1.02 + ballShape.radius)
-          const y = sphereBody.position.y + shootDirection.y * (sphereShape.radius * 1.02 + ballShape.radius)
+          const y = sphereBody.position.y + 0.5 + shootDirection.y * (sphereShape.radius * 1.02 + ballShape.radius)
           const z = sphereBody.position.z + shootDirection.z * (sphereShape.radius * 1.02 + ballShape.radius)
           ballBody.position.set(x, y, z)
           ballMesh.position.copy(ballBody.position)
