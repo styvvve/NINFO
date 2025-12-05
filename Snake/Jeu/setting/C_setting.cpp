@@ -2,9 +2,9 @@
 
 C_Settings::C_Settings()
 {
-    font.loadFromFile("assets/font.ttf");
+    // font.loadFromFile("assets/font.ttf");
 
-    title.setFont(font);
+    // title.setFont(font);
     title.setString("SETTINGS - Press ESC to return");
     title.setCharacterSize(28);
     title.setPosition(100, 100);

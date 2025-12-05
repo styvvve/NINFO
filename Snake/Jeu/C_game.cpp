@@ -1,38 +1,36 @@
 #include "C_game.h"
 #include <iostream>
 
+#include <SFML/Audio.hpp>
+
 C_Game::C_Game()
     : window(sf::VideoMode(800, 600), "Snake - Menu")
 {
-    if (!backgroundTexture.loadFromFile("data/background.jpg"))
+    if (!backgroundTexture.loadFromFile("Ressources/Images/background.jpg"))
     {
         std::cout << "Erreur : impossible de charger l'image\n";
-       
     }
     background.setTexture(backgroundTexture);
-    
 
     // Taille de la fenêtre
-sf::Vector2u winSize = window.getSize();
+    sf::Vector2u winSize = window.getSize();
 
-// Taille de l'image (texture)
-sf::Vector2u texSize = backgroundTexture.getSize();
+    // Taille de l'image (texture)
+    sf::Vector2u texSize = backgroundTexture.getSize();
 
-// Adapter l'image à la fenêtre
-background.setScale(
-    float(winSize.x) / texSize.x,
-    float(winSize.y) / texSize.y
-);
+    // Adapter l'image à la fenêtre
+    background.setScale(
+        float(winSize.x) / texSize.x,
+        float(winSize.y) / texSize.y);
 
-
-    font.loadFromFile("assets/font.ttf");
+    // font.loadFromFile("assets/font.ttf");
 
     // --- play button ---
     btn_play.setSize({200, 50});
     btn_play.setPosition({300, 250});
     btn_play.setFillColor(sf::Color(0, 150, 0));
 
-    text_play.setFont(font);
+    // text_play.setFont(font);
     text_play.setString("Play Game");
     text_play.setCharacterSize(24);
     text_play.setPosition(330, 260);
@@ -42,15 +40,13 @@ background.setScale(
     btn_settings.setPosition({300, 350});
     btn_settings.setFillColor(sf::Color(150, 150, 0));
 
-    text_settings.setFont(font);
+    // text_settings.setFont(font);
     text_settings.setString("Settings");
     text_settings.setCharacterSize(24);
     text_settings.setPosition(340, 360);
-
-     
 }
 
-bool C_Game::isClicked(const sf::Event& event, const sf::FloatRect& bounds) const
+bool C_Game::isClicked(const sf::Event &event, const sf::FloatRect &bounds) const
 {
     if (event.type == sf::Event::MouseButtonPressed)
     {
@@ -62,45 +58,62 @@ bool C_Game::isClicked(const sf::Event& event, const sf::FloatRect& bounds) cons
 
 void C_Game::run()
 {
+    // musique du menu principal
+    sf::Music menuMusic;
+    if (!menuMusic.openFromFile("Ressources/Audio/Musiques/wii-party.ogg"))
+    {
+        exit(-1);
+    }
+    menuMusic.setLoop(true);
+    menuMusic.setVolume(35.f); // 35 %
+    menuMusic.play();
+
+    // boucle principale
     while (window.isOpen())
     {
-        processEvents();
+        processEvents(&menuMusic);
         update();
         render();
     }
 }
 
-void C_Game::processEvents()
+void C_Game::processEvents(sf::Music *menuMusic)
 {
     sf::Event event;
     while (window.pollEvent(event))
     {
         if (event.type == sf::Event::Closed)
+        {
+            menuMusic->stop();
             window.close();
+        }
 
         if (state_menu)
         {
-             if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Escape)
+            if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Escape)
             {
+                menuMusic->stop();
                 window.close();
             }
             if (isClicked(event, btn_play.getGlobalBounds()))
             {
                 state_menu = false;
                 state_play = true;
+                menuMusic->stop();
             }
 
             if (isClicked(event, btn_settings.getGlobalBounds()))
             {
                 state_menu = false;
                 state_settings = true;
+                menuMusic->stop();
             }
         }
         else if (state_play)
         {
             playGame.processEvents(window, event);
 
-             if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Escape)
+            if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Escape)
             {
                 state_settings = false;
                 state_menu = true;
