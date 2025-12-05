@@ -12,6 +12,12 @@ C_PlayGame::C_PlayGame()
     snakeHead.setPosition(400, 300);
     snakeHead.setFillColor(sf::Color::Green);
 
+    if (!deathSound.openFromFile("metal.ogg")) {
+        exit(-1);
+    }
+    deathSound.setLoop(false);
+    deathSound.setVolume(55.f); // 55 %
+
     initScoreUI();
     initTimerUI();
 }

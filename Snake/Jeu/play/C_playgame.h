@@ -1,6 +1,7 @@
 #ifndef C_PLAYGAME_H
 #define C_PLAYGAME_H
 
+#include <SFML/Audio.hpp>
 #include <SFML/Graphics.hpp>
 
 class C_PlayGame
@@ -14,6 +15,7 @@ public:
 
 private:
     sf::RectangleShape snakeHead;
+    sf::Music deathSound;
 };
 
 #endif
