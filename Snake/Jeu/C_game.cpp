@@ -23,14 +23,14 @@ C_Game::C_Game()
         float(winSize.x) / texSize.x,
         float(winSize.y) / texSize.y);
 
-    // font.loadFromFile("assets/font.ttf");
+    this->font.loadFromFile("Ressources/Polices/stocky.ttf");
 
     // --- play button ---
     btn_play.setSize({200, 50});
     btn_play.setPosition({300, 250});
     btn_play.setFillColor(sf::Color(0, 150, 0));
 
-    // text_play.setFont(font);
+    text_play.setFont(this->font);
     text_play.setString("Play Game");
     text_play.setCharacterSize(24);
     text_play.setPosition(330, 260);
@@ -40,7 +40,7 @@ C_Game::C_Game()
     btn_settings.setPosition({300, 350});
     btn_settings.setFillColor(sf::Color(150, 150, 0));
 
-    // text_settings.setFont(font);
+    text_settings.setFont(this->font);
     text_settings.setString("Settings");
     text_settings.setCharacterSize(24);
     text_settings.setPosition(340, 360);
