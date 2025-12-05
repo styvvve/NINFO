@@ -15,11 +15,11 @@ class PointerLockControlsCannon extends THREE.EventDispatcher {
     this.cannonBody = cannonBody
 
     // Eye height above the physics body
-    this.eyeHeight = 0.7
+    this.eyeHeight = 0.6
 
     // var eyeYPos = 2 // eyes are 2 meters above the ground
     this.velocityFactor = 0.2
-    this.jumpVelocity = 20
+    this.jumpVelocity = 6
     // Terminal speed for horizontal movement (units per second)
     this.maxSpeed = 2
 
