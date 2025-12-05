@@ -115,9 +115,9 @@ function loadAndVoxelizeMesh() {
       const b = voxels.boxes[i]
       const geom = new THREE.BoxGeometry(cellSx * b.nx, cellSy * b.ny, cellSz * b.nz)
       const mesh = new THREE.Mesh(geom, material)
-      mesh.visible = true
-      mesh.castShadow = true
-      mesh.receiveShadow = true
+      mesh.visible = false
+      mesh.castShadow = false
+      mesh.receiveShadow = false
       mesh.position.set(b.position.x, b.position.y, b.position.z)
       mesh.quaternion.copy(b.quaternion)
       boxMeshes.push(mesh)
