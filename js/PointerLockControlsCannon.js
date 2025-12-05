@@ -14,9 +14,14 @@ class PointerLockControlsCannon extends THREE.EventDispatcher {
 
     this.cannonBody = cannonBody
 
+    // Eye height above the physics body
+    this.eyeHeight = 0.7
+
     // var eyeYPos = 2 // eyes are 2 meters above the ground
     this.velocityFactor = 0.2
     this.jumpVelocity = 20
+    // Terminal speed for horizontal movement (units per second)
+    this.maxSpeed = 2
 
     this.pitchObject = new THREE.Object3D()
     this.pitchObject.add(camera)
@@ -195,37 +200,31 @@ class PointerLockControlsCannon extends THREE.EventDispatcher {
       return
     }
 
-    delta *= 1000
-    delta *= 0.1
+    // delta is in seconds
+    // Compute desired local-space velocity based on input and terminal speed
+    const speed = this.maxSpeed
+    let vx = 0
+    let vz = 0
+    if (this.moveForward) vz -= speed
+    if (this.moveBackward) vz += speed
+    if (this.moveLeft) vx -= speed
+    if (this.moveRight) vx += speed
 
-    this.inputVelocity.set(0, 0, 0)
-
-    if (this.moveForward) {
-      this.inputVelocity.z = -this.velocityFactor * delta
-    }
-    if (this.moveBackward) {
-      this.inputVelocity.z = this.velocityFactor * delta
-    }
-
-    if (this.moveLeft) {
-      this.inputVelocity.x = -this.velocityFactor * delta
-    }
-    if (this.moveRight) {
-      this.inputVelocity.x = this.velocityFactor * delta
-    }
-
-    // Convert velocity to world coordinates
+    // Apply rotation to convert to world-space velocity
+    this.inputVelocity.set(vx, 0, vz)
     this.euler.x = this.pitchObject.rotation.x
     this.euler.y = this.yawObject.rotation.y
     this.euler.order = 'XYZ'
     this.quaternion.setFromEuler(this.euler)
     this.inputVelocity.applyQuaternion(this.quaternion)
 
-    // Add to the object
-    this.velocity.x += this.inputVelocity.x
-    this.velocity.z += this.inputVelocity.z
+    // Set body horizontal velocity directly to desired terminal velocity
+    this.velocity.x = this.inputVelocity.x
+    this.velocity.z = this.inputVelocity.z
 
+    // Keep camera above the physics body by adding eyeHeight after copying
     this.yawObject.position.copy(this.cannonBody.position)
+    this.yawObject.position.y += this.eyeHeight
   }
 }
 

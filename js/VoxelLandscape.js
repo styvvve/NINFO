@@ -149,7 +149,7 @@ class VoxelLandscape {
         // Merge in z
         found = false
         for (let i = xi; !found && i < xi + box.nx; i++) {
-          for (let j = yi; !found && j < yi + box.ny; j++) {
+          for (let j = yi, found = false; !found && j < yi + box.ny; j++) {
             for (let k = zi; k < nz + 1; k++) {
               if (!this.isFilled(i, j, k) || (this.isBoxified(i, j, k) && this.getBoxIndex(i, j, k) !== -1)) {
                 // Can't merge this box. Make sure we limit the mergeing
@@ -194,7 +194,9 @@ class VoxelLandscape {
       )
 
       // Replace box shapes
-      box.addShape(new CANNON.Box(new CANNON.Vec3(box.nx * sx * 0.5, box.ny * sy * 0.5, box.nz * sz * 0.5)))
+      // Apply horizontal thickness factor to make walls thinner (x and z axes)
+      const thicknessFactor = 0.5 // 0.0..1.0 where 1 = full voxel size
+      box.addShape(new CANNON.Box(new CANNON.Vec3(box.nx * sx * 0.5 * thicknessFactor, box.ny * sy * 0.5, box.nz * sz * 0.5 * thicknessFactor)))
       // box.aabbNeedsUpdate = true
       this.world.addBody(box)
       // this.boxes.push(box)
