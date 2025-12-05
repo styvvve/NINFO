@@ -51,8 +51,8 @@ C_PlayGame::C_PlayGame(sf::RenderWindow &window)
     this->vitesse = tailleCase;
     this->rayon = tailleCase / 2;
 
-    this->randPosX = genNumber(0 + (rayon / 2), windowSize.x - (rayon / 2));
-    this->randPosY = genNumber(0 + (rayon / 2), windowSize.y - (rayon / 2));
+    this->randPosX = genNumber(0, 19);
+    this->randPosY = genNumber(0, 14);
 
     sf::Vector2f direction(0.f, 0.f);
 
@@ -63,7 +63,7 @@ C_PlayGame::C_PlayGame(sf::RenderWindow &window)
 
     this->fruit.setRadius(this->rayon);
     this->fruit.setFillColor(sf::Color::Red);
-    this->fruit.setPosition(this->randPosX, this->randPosY);
+    this->fruit.setPosition(this->tailleCase/2 + (this->randPosX *tailleCase) , this->tailleCase/2 + (this->randPosY *tailleCase));
     this->fruit.setOrigin(this->rayon / 2, this->rayon / 2);
     bool is_finish = false;
 }
@@ -183,7 +183,7 @@ bool C_PlayGame::update()
     if (dist < rayon * 2)
     {
         addScore(20);
-        fruit.setPosition(randPosX, randPosY);
+        fruit.setPosition(this->tailleCase/2 + (this->randPosX *tailleCase) , this->tailleCase/2 + (this->randPosY *tailleCase));
         snake.push_back(sf::CircleShape(rayon));
 
         snake[snake.size() - 1].setFillColor(sf::Color::Green);
